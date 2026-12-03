@@ -1,0 +1,33 @@
+name: 🆘 I'm stuck
+description: Ask a helper for help with a lab step. A helper will reply here, or in the Teams chat.
+title: "Help: "
+labels: [help]
+body:
+  - type: dropdown
+    id: lab
+    attributes:
+      label: Which lab are you working on?
+      options:
+        - "Step 0: setup and readiness check"
+        - "Project 1: Caption this (fork, branch, PR)"
+        - "Project 2: Merge conflicts"
+        - "Project 3: GitHub Games (bisect, revert, protect, release)"
+        - "Project 4: Local repo (amend, reset, reflog, cherry-pick, rebase)"
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Which step number?
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you run, and what happened?
+      description: Paste the command and the full error message. Leave out passwords and tokens.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: teams
+    attributes:
+      label: Optional — your name as it shows in Teams, if you'd like a helper to call you into the help room

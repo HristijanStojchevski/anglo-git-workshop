@@ -1,0 +1,10 @@
+title: "Anglo American · GitHub for Developers"
+description: "Class gallery: every slide is a merged pull request"
+collections:
+  slides:
+    output: false
+exclude:
+  - labs
+  - check
+  - README.md
+  - LICENSE

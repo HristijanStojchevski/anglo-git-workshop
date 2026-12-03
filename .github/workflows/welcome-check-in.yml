@@ -1,0 +1,29 @@
+name: Welcome check-ins
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  welcome:
+    if: contains(github.event.issue.labels.*.name, 'check-in')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          N: ${{ github.event.issue.number }}
+          WHO: ${{ github.event.issue.user.login }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          msg="Welcome @$WHO! 🎉 You've just created your first issue of the class. Keep this tab open, because we'll come back to issues later."
+          case "$BODY" in
+            *"Something failed"*|*"couldn't run it"*)
+              msg="$msg
+
+          ⚠️ Your readiness check didn't pass. A helper will reach out. Meanwhile, you can follow every lab in the browser, and Project 1 works without local Git."
+              gh issue edit "$N" -R "$REPO" --add-label needs-setup ;;
+          esac
+          gh issue comment "$N" -R "$REPO" --body "$msg"
+          gh issue close "$N" -R "$REPO" --reason completed

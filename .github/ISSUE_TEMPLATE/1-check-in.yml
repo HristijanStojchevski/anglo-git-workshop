@@ -1,0 +1,51 @@
+name: 👋 Check in
+description: Day 1, first activity. Tell us you're here, and practise creating an issue.
+title: "Check-in: "
+labels: [check-in]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome! Filling this in is the **first activity** of the class. You're creating a GitHub issue.
+        Add your name after `Check-in: ` in the title, then answer the questions below.
+  - type: dropdown
+    id: region
+    attributes:
+      label: Where are you joining from?
+      options: [Southern Africa, Rest of Africa, UK / Europe, South America, North America, Asia-Pacific, Australia]
+    validations:
+      required: true
+  - type: dropdown
+    id: experience
+    attributes:
+      label: How comfortable are you with Git today?
+      options:
+        - "New: I've barely used it"
+        - "Some: clone, commit, push, pull"
+        - "Comfortable: branches, merges, pull requests"
+        - "Advanced: rebase, reset, cherry-pick, bisect"
+    validations:
+      required: true
+  - type: dropdown
+    id: readiness
+    attributes:
+      label: What did the readiness check say?
+      description: Run the check from the README (Step 0). If you couldn't run it, choose the last option.
+      options:
+        - "All green ✅"
+        - "Some warnings ⚠️"
+        - "Something failed ❌"
+        - "I couldn't run it"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Which operating system are you using?
+      options: [Windows, macOS, Linux, "Browser only (no local Git)"]
+    validations:
+      required: true
+  - type: textarea
+    id: hope
+    attributes:
+      label: Optional — one thing you'd like to be able to do by the end of Day 2

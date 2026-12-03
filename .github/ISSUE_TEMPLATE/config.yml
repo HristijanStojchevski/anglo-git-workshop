@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📘 Lab guides
+    url: https://github.com/WernerRall147/anglo-git-workshop#labs
+    about: Step-by-step instructions for every project.

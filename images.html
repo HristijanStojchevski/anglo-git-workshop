@@ -1,0 +1,26 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pick an image · {{ site.title }}</title>
+<style>
+  body { margin:0; background:#0d1117; color:#e6edf3; font:15px/1.5 "Segoe UI", -apple-system, sans-serif; padding:24px 32px; }
+  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; }
+  figure { margin:0; background:#161b22; border:1px solid #30363d; border-radius:10px; overflow:hidden; text-align:center; }
+  img { width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; }
+  code { display:block; padding:8px; font-size:14px; color:#3fb950; }
+</style>
+</head>
+<body>
+<h1>Pick an image for your slide</h1>
+<p>Copy the green name into the <code style="display:inline;padding:0">image:</code> line of your slide file.</p>
+<main>
+{% for i in site.data.images %}
+  <figure><img src="{{ i[1] }}" alt="{{ i[0] }}" loading="lazy"><code>{{ i[0] }}</code></figure>
+{% endfor %}
+</main>
+</body>
+</html>

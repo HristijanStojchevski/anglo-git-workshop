@@ -1,0 +1,46 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="120">
+<title>{{ site.title }}</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#3fb950; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI", -apple-system, sans-serif; }
+  header { padding:28px 32px 12px; display:flex; flex-wrap:wrap; align-items:baseline; gap:16px; }
+  h1 { margin:0; font-size:26px; }
+  .count { color:var(--accent); font-weight:600; font-size:18px; }
+  .sub { color:var(--muted); width:100%; margin:0; }
+  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; padding:16px 32px 48px; }
+  figure { margin:0; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  figure img { width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; }
+  figcaption { padding:10px 12px; font-size:15px; flex:1; }
+  .by { display:block; color:var(--muted); font-size:12px; margin-top:6px; }
+  .empty { color:var(--muted); padding:0 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ site.title }}</h1>
+  <span class="count">{{ site.slides | size }} merged pull requests</span>
+  <p class="sub">Every card below arrived as a pull request from a fork. This page refreshes every 2 minutes.</p>
+</header>
+{% assign slides = site.slides | sort: "path" %}
+{% if slides.size == 0 %}<p class="empty">No slides yet. Yours could be the first!</p>{% endif %}
+<main>
+{% for s in slides %}
+  {% assign who = s.path | split: "/" | last | remove: ".md" %}
+  {% assign img = site.data.images[s.image] | default: site.data.images["original"] %}
+  <figure>
+    <img src="{{ img }}" alt="{{ s.image | escape }}" loading="lazy">
+    <figcaption>{{ s.caption | escape }}<span class="by">@{{ who | escape }}</span></figcaption>
+  </figure>
+{% endfor %}
+</main>
+</body>
+</html>
