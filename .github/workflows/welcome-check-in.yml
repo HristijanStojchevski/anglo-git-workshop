@@ -23,7 +23,9 @@ jobs:
               msg="$msg
 
           ⚠️ Your readiness check didn't pass. A helper will reach out. Meanwhile, you can follow every lab in the browser, and Project 1 works without local Git."
-              gh issue edit "$N" -R "$REPO" --add-label needs-setup ;;
+              gh issue edit "$N" -R "$REPO" --add-label needs-setup
+              gh issue comment "$N" -R "$REPO" --body "$msg"
+              exit 0 ;;
           esac
           gh issue comment "$N" -R "$REPO" --body "$msg"
           gh issue close "$N" -R "$REPO" --reason completed
