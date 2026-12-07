@@ -57,6 +57,8 @@ Then **Mark as resolved** → **Commit merge** → **Merge pull request**.
 
 The web editor can't resolve this one: the `manual` branch **deleted** `play/manual/manual.html`, while `main` **edited** it.
 
+> 💻 **No local Git?** In your fork, click **Code → Codespaces → Create codespace on main**. The repository is already cloned there, so skip the `git clone` and `cd` lines.
+
 ```sh
 git clone https://github.com/YOUR-USERNAME/anglo-conflict-practice.git
 cd anglo-conflict-practice

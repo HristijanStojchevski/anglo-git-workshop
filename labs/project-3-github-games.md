@@ -10,6 +10,8 @@
 
 ## 2. Workflow review: fix the README link (10 min)
 
+> 💻 **No local Git?** In your fork, click **Code → Codespaces → Create codespace on main**, and skip the `git clone` and `cd` lines. Everything else, including `git bisect`, works in the Codespace terminal.
+
 ```sh
 git clone https://github.com/YOUR-USERNAME/anglo-github-games.git
 cd anglo-github-games

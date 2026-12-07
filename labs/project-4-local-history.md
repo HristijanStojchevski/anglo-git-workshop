@@ -8,6 +8,8 @@
 
 Work outside the other repositories (for example, `cd ~` first).
 
+> 💻 **No local Git?** Open any Codespace (for example, on your fork of `anglo-git-workshop`), run `cd /tmp`, and use the Bash commands below.
+
 **Bash / Git Bash / macOS**
 
 ```sh

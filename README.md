@@ -22,9 +22,13 @@ Over two hands-on afternoons, you'll learn Git and GitHub by doing: GitHub Flow,
 4. **Run the readiness check** and keep the result for your check-in:
    - Windows: download [`check/check-ready.ps1`](check/check-ready.ps1) and run `powershell -ExecutionPolicy Bypass -File .\check-ready.ps1`
    - macOS, Linux or Git Bash: `curl -sL https://raw.githubusercontent.com/WernerRall147/anglo-git-workshop/main/check/check-ready.sh | bash`
-5. If a check fails because of the corporate network or proxy, send the output to your IT team **before Monday**. If you're still blocked on the day, you can follow every lab in the browser, and Project 1 works without local Git.
+5. If a check fails because of the corporate network or proxy, send the output to your IT team **before Monday**. If you're still blocked on the day, use a **Codespace** (below) or follow along in the browser. Project 1 works without local Git.
 
-## During class: how to get help (150 people, one trainer, several helpers)
+> 💻 **Can't install Git, or blocked by a proxy? Use a Codespace.** A Codespace is VS Code plus a terminal with Git, running in your browser on GitHub's servers. It's free for personal accounts (up to 60 hours a month on the smallest machine), and nothing gets installed on your laptop. In **your fork** of a lab repository, click **Code → Codespaces → Create codespace on main**, then run the lab commands in its terminal (**Ctrl+`**). Your work saves straight back to your fork. Stop it afterwards at <https://github.com/codespaces>. It needs `github.com` and `*.github.dev` to be reachable.
+>
+> 🔒 **Your company account stays untouched.** A personal github.com account is completely separate from any company GitHub account. You can delete the practice forks, or the whole account, after the workshop.
+
+## During class: how to get help (300 people, one trainer, several helpers)
 
 | You want to… | Do this |
 |---|---|
@@ -47,6 +51,13 @@ Please keep your microphone muted and your camera off unless you're invited to s
 | — | [Cheat sheet](labs/cheatsheet.md) | Commands, aliases, and how to get out of trouble |
 
 🖼️ **Class gallery:** <https://wernerrall147.github.io/anglo-git-workshop/>. Every card is a merged pull request.
+
+## After the workshop: questions and take-aways
+
+- 💬 **Questions after the session?** Ask in [**Discussions → Q&A**](../../discussions/categories/q-a). Sign in with your GitHub account; no access request is needed. Answers stay searchable for everyone, and unanswered questions from the Teams Q&A are copied there after each day.
+- 📚 **Everything from the class:** the lab guides and the [cheat sheet](labs/cheatsheet.md) stay here. Bookmark this page, or [⭐ star the repository](https://github.com/WernerRall147/anglo-git-workshop) so you can find it again.
+- 🎥 **Recording and slides:** shared through your Anglo workshop organiser (they aren't published here).
+- 🧭 **Keep going:** [GitHub Skills](https://skills.github.com) (free courses that run inside GitHub) · [Microsoft Learn: GitHub training](https://learn.microsoft.com/training/github/) · [Pro Git book](https://git-scm.com/book)
 
 ---
 <sub>Based on the GitHub for Developers training manual (GitHub Expert Services) and the public [githubtraining](https://github.com/githubtraining) repositories. These repositories are temporary and will be archived after the workshop.</sub>
